@@ -27,7 +27,7 @@ Key formulas appear next to the results, so each number can be traced back to it
 ## How it works
 
 ```mermaid
-flowchart LR
+flowchart TD
     U[React dashboard] -->|season, race, drivers, teams| A[FastAPI]
     A --> L[Data loader]
     L -->|lap data| F[FastF1]
