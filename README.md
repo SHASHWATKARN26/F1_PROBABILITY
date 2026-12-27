@@ -1,18 +1,41 @@
-# F1 Probability and Statistics Platform
+<img src="docs/banner.svg" alt="F1 Probability and Statistics" width="100%">
 
-A full-stack web app that applies probability and statistics to real Formula 1 lap data. Pick a season, race, two drivers and two teams, and it builds an interactive results dashboard.
+Pick a season, a race, two drivers and two teams. This app downloads the real lap data, runs the statistics and shows the results in an interactive dashboard.
 
-Built by [Shashwat Karn](https://github.com/SHASHWATKARN26) and [Aryan Anand](https://github.com/AryanAnand1978) as an academic project, with a Python (FastAPI) backend and a React frontend.
+**[What it analyses](#what-it-analyses)** · **[How it works](#how-it-works)** · **[Run it locally](#run-it-locally)** · **[API](#api)**
 
 ## What it analyses
 
-- **Descriptive statistics:** mean, variance, standard deviation, skewness and kurtosis of lap times
-- **Driver comparison:** lap-time trends for two drivers, with outlier removal, a moving average, and linear and polynomial regression fitted to separate segments of the race
-- **Team comparison:** mean lap times and pit-stop times
-- **Season comparison:** total points, average finish and points per race
-- **Probability distributions:** normal (lap times), binomial (podiums), Poisson (pit stops) and exponential (failure intervals)
+| Analysis | Method |
+|---|---|
+| **Lap times** | Mean, variance, standard deviation, skewness and kurtosis |
+| **Driver pace** | Outlier removal, moving average, then linear and piecewise polynomial regression |
+| **Teams** | Mean lap times and pit-stop times |
+| **Season** | Total points, average finish and points per race |
 
-The dashboard shows key formulas next to the results, so each number can be traced back to its method.
+It also fits four probability distributions:
+
+| Distribution | Applied to |
+|---|---|
+| Normal | Lap times |
+| Binomial | Podium finishes |
+| Poisson | Pit stops |
+| Exponential | Gaps between mechanical failures |
+
+Key formulas appear next to the results, so each number can be traced back to its method.
+
+## How it works
+
+```mermaid
+flowchart LR
+    U[React dashboard] -->|season, race, drivers, teams| A[FastAPI]
+    A --> L[Data loader]
+    L -->|lap data| F[FastF1]
+    L --> C[(Local cache)]
+    A --> E[Analysis engine]
+    E --> S[SciPy and scikit-learn]
+    A -->|results| U
+```
 
 ## Tech stack
 
@@ -42,9 +65,9 @@ npm install
 npm run dev
 ```
 
-The first analysis of a race takes longer because FastF1 downloads the session data. Later runs use the local cache.
+The first analysis of a race takes longer because the lap data has to download. Later runs use the cache.
 
-## API routes
+## API
 
 | Method | Route | Purpose |
 |---|---|---|
@@ -56,9 +79,11 @@ The first analysis of a race takes longer because FastF1 downloads the session d
 
 ## Limitations
 
-- If no mechanical-failure intervals are available, the exponential distribution uses gaps between lap times instead, so it is illustrative in that case.
-- Analyses run one request at a time inside the API call, not in a background queue.
+- If there is no failure data for a driver, the exponential distribution uses gaps between lap times instead, so it is only illustrative.
+- Each analysis runs inside its API request, not in a background queue.
 
-## Related project
+## Authors
 
-[F1 Statistics Analyzer](https://github.com/SHASHWATKARN26/F1VITE): season standings and driver and team comparisons, built with React and Node.js.
+Built by [Shashwat Karn](https://github.com/SHASHWATKARN26) and [Aryan Anand](https://github.com/AryanAnand1978) as an academic project.
+
+See also: [F1 Statistics Analyzer](https://github.com/SHASHWATKARN26/F1VITE), which compares drivers and teams across a season.
