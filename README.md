@@ -2,7 +2,7 @@
 
 A full-stack web app that applies probability and statistics to real Formula 1 lap data. Pick a season, race, two drivers and two teams, and it builds an interactive results dashboard.
 
-Built as an academic project with a Python (FastAPI) backend and a React frontend.
+Built by [Shashwat Karn](https://github.com/SHASHWATKARN26) and [Aryan Anand](https://github.com/AryanAnand1978) as an academic project, with a Python (FastAPI) backend and a React frontend.
 
 ## What it analyses
 
